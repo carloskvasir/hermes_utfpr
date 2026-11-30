@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Segredos locais (o modelo .env.example é versionado) ###
+.env
+.env.*
+!.env.example
+
+### Logs ###
+*.log
