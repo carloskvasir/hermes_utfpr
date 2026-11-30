@@ -84,11 +84,22 @@ Console: `Matrícula do aluno Carlos Kvasir Lima (RA: 25544682) processada com s
 O endpoint responde `202 Accepted` nos dois casos: a validação acontece depois,
 no consumidor.
 
-Testes automatizados (não precisam de RabbitMQ):
+Testes automatizados:
 
 ```bash
 ./mvnw test
 ```
+
+- **Testes unitários** não precisam de RabbitMQ nem de Docker.
+- **`FluxoMatriculaIntegrationTest`** sobe um RabbitMQ real em container
+  (Testcontainers) e percorre o fluxo completo: `POST /matriculas` → fila de
+  solicitações → validação → fila de resultado → frase no console. Confere o JSON
+  das mensagens em cada fila e a frase exata do enunciado, para SUCESSO e FALHA.
+  Não usa o CloudAMQP: a exchange e as filas são declaradas só no teste, imitando
+  o que o professor já criou. Sem Docker/Podman, esses testes são **ignorados**
+  (aparecem como *skipped*) e o build continua verde.
+- Com **Podman**, aponte o Testcontainers para o socket:
+  `export DOCKER_HOST=unix:///run/user/$(id -u)/podman/podman.sock TESTCONTAINERS_RYUK_DISABLED=true`
 
 ## Estrutura
 
