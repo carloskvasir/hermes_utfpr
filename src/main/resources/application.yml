@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: hermes_utfpr
+  rabbitmq:
+    # URL AMQPS da instância CloudAMQP do professor (disponível no Moodle).
+    # Formato: amqps://usuario:senha@host.rmq.cloudamqp.com/vhost
+    # É lida da variável de ambiente CLOUDAMQP_URL para não versionar a senha.
+    addresses: ${CLOUDAMQP_URL}
+
+# Propriedades próprias do fluxo de matrícula.
+# Exchange e filas já existem no CloudAMQP (criadas pelo professor); a aplicação
+# NÃO as cria, apenas as utiliza.
+app:
+  rabbitmq:
+    # Registro Acadêmico: único ponto onde o RA aparece. Pode ser sobrescrito
+    # pela variável de ambiente ALUNO_RA.
+    ra: ${ALUNO_RA:25544682}
+    # Exchange do tipo direct compartilhada, que roteia pelas routing keys abaixo
+    exchange: matricula.direct
+    queues:
+      # Fila de onde o consumidor lê as solicitações de matrícula
+      solicitadas: aluno.${app.rabbitmq.ra}.matriculas.solicitadas
+      # Fila de onde o consumidor lê os resultados do processamento
+      resultado: aluno.${app.rabbitmq.ra}.matriculas.resultado
+    routing-keys:
+      # Routing key usada ao publicar uma solicitação (cai na fila "solicitadas")
+      solicitadas: ${app.rabbitmq.ra}.solicitadas
+      # Routing key usada ao publicar um resultado (cai na fila "resultado")
+      resultado: ${app.rabbitmq.ra}.resultado
