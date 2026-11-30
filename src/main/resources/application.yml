@@ -6,6 +6,16 @@ spring:
     # Formato: amqps://usuario:senha@host.rmq.cloudamqp.com/vhost
     # É lida da variável de ambiente CLOUDAMQP_URL para não versionar a senha.
     addresses: ${CLOUDAMQP_URL}
+    listener:
+      simple:
+        # Quando um listener lança exceção (ex.: JSON malformado/não
+        # desserializável), a mensagem é rejeitada SEM voltar para a fila.
+        # O padrão do Spring AMQP (true) recolocaria a mensagem venenosa na
+        # fila e ela seria reentregue indefinidamente, em loop, no broker
+        # compartilhado. Não dá para configurar uma DLQ, pois as filas são do
+        # professor e não podem ser criadas/alteradas pela aplicação; então a
+        # mensagem com falha é descartada (ou vai para DLX, se o broker tiver).
+        default-requeue-rejected: false
 
 # Propriedades próprias do fluxo de matrícula.
 # Exchange e filas já existem no CloudAMQP (criadas pelo professor); a aplicação
