@@ -7,6 +7,7 @@ import static org.mockito.Mockito.verify;
 
 import dev.kvasir.utfpr.enrollment.dto.ResultadoMatriculaDTO;
 import dev.kvasir.utfpr.enrollment.dto.SolicitacaoMatriculaDTO;
+import dev.kvasir.utfpr.enrollment.dto.StatusMatricula;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -28,17 +29,17 @@ class SolicitacaoConsumerTest {
 	@Test
 	void camposPreenchidosGeramSucesso() {
 		ResultadoMatriculaDTO r = processar(new SolicitacaoMatriculaDTO("25544682", "Carlos Kvasir Lima", "Engenharia de Software"));
-		assertEquals("SUCESSO", r.getStatus());
+		assertEquals(StatusMatricula.SUCESSO, r.getStatus());
 		assertEquals("Carlos Kvasir Lima", r.getNome());
 	}
 
 	@Test
 	void campoEmBrancoGeraFalha() {
-		assertEquals("FALHA", processar(new SolicitacaoMatriculaDTO("25544682", "Carlos Kvasir Lima", "  ")).getStatus());
+		assertEquals(StatusMatricula.FALHA, processar(new SolicitacaoMatriculaDTO("25544682", "Carlos Kvasir Lima", "  ")).getStatus());
 	}
 
 	@Test
 	void campoNuloGeraFalha() {
-		assertEquals("FALHA", processar(new SolicitacaoMatriculaDTO(null, "Carlos Kvasir Lima", "Engenharia")).getStatus());
+		assertEquals(StatusMatricula.FALHA, processar(new SolicitacaoMatriculaDTO(null, "Carlos Kvasir Lima", "Engenharia")).getStatus());
 	}
 }

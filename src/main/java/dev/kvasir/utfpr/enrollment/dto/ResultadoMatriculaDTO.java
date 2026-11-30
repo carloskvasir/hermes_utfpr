@@ -8,12 +8,6 @@ package dev.kvasir.utfpr.enrollment.dto;
  */
 public class ResultadoMatriculaDTO {
 
-    /** Status quando todos os campos da solicitação estão preenchidos. */
-    public static final String SUCESSO = "SUCESSO";
-
-    /** Status quando algum campo da solicitação está ausente ou em branco. */
-    public static final String FALHA = "FALHA";
-
     /** Registro Acadêmico do aluno. */
     private String ra;
 
@@ -23,8 +17,8 @@ public class ResultadoMatriculaDTO {
     /** Curso solicitado. */
     private String curso;
 
-    /** Resultado do processamento: {@code "SUCESSO"} ou {@code "FALHA"}. */
-    private String status;
+    /** Resultado do processamento; no JSON aparece como {@code "SUCESSO"} ou {@code "FALHA"}. */
+    private StatusMatricula status;
 
     /** Construtor vazio, necessário para o Jackson desserializar o JSON. */
     public ResultadoMatriculaDTO() {
@@ -36,9 +30,9 @@ public class ResultadoMatriculaDTO {
      * @param ra     Registro Acadêmico
      * @param nome   nome do aluno
      * @param curso  curso solicitado
-     * @param status {@code "SUCESSO"} ou {@code "FALHA"}
+     * @param status resultado do processamento
      */
-    public ResultadoMatriculaDTO(String ra, String nome, String curso, String status) {
+    public ResultadoMatriculaDTO(String ra, String nome, String curso, StatusMatricula status) {
         this.ra = ra;
         this.nome = nome;
         this.curso = curso;
@@ -75,13 +69,13 @@ public class ResultadoMatriculaDTO {
         this.curso = curso;
     }
 
-    /** @return status do processamento ({@code "SUCESSO"} ou {@code "FALHA"}) */
-    public String getStatus() {
+    /** @return status do processamento */
+    public StatusMatricula getStatus() {
         return status;
     }
 
     /** @param status status do processamento */
-    public void setStatus(String status) {
+    public void setStatus(StatusMatricula status) {
         this.status = status;
     }
 }
