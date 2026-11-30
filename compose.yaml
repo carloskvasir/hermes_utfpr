@@ -1,0 +1,15 @@
+# Ambiente de execução do hermes_utfpr.
+# Uso:  cp .env.example .env   (preencha CLOUDAMQP_URL)  &&  docker compose up --build
+# O RabbitMQ é o CloudAMQP do professor, por isso não há serviço de broker aqui.
+services:
+  hermes:
+    build: .
+    image: hermes-utfpr
+    ports:
+      - "8080:8080"
+    environment:
+      # Obrigatória: o compose aborta com a mensagem abaixo se estiver vazia
+      CLOUDAMQP_URL: ${CLOUDAMQP_URL:?Defina CLOUDAMQP_URL no arquivo .env}
+      # Opcional: se vazia, vale o RA padrão do application.yml
+      ALUNO_RA: ${ALUNO_RA:-25544682}
+    restart: unless-stopped
