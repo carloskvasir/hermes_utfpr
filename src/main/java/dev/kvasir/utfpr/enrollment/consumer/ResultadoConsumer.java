@@ -19,6 +19,7 @@ public class ResultadoConsumer {
      */
     @RabbitListener(queues = "${app.rabbitmq.queues.resultado}")
     public void exibir(ResultadoMatriculaDTO resultado) {
+        // %s sobre o enum imprime o nome da constante (SUCESSO ou FALHA), pois toString() não é sobrescrito
         System.out.printf("Matrícula do aluno %s (RA: %s) processada com status %s.%n",
                 resultado.getNome(), resultado.getRa(), resultado.getStatus());
     }

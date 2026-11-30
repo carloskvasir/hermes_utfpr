@@ -45,13 +45,13 @@ class ResultadoMatriculaJsonContratoTest {
 
 	@Test
 	void serializaStatusSucessoComoTexto() {
-		String json = serializar(new ResultadoMatriculaDTO("25544682", "Carlos Kvasir Lima", "Engenharia de Software", "SUCESSO"));
+		String json = serializar(new ResultadoMatriculaDTO("25544682", "Carlos Kvasir Lima", "Engenharia de Software", StatusMatricula.SUCESSO));
 		assertTrue(json.contains("\"status\":\"SUCESSO\""), json);
 	}
 
 	@Test
 	void serializaStatusFalhaComoTexto() {
-		String json = serializar(new ResultadoMatriculaDTO("25544682", "Carlos Kvasir Lima", "", "FALHA"));
+		String json = serializar(new ResultadoMatriculaDTO("25544682", "Carlos Kvasir Lima", "", StatusMatricula.FALHA));
 		assertTrue(json.contains("\"status\":\"FALHA\""), json);
 	}
 
@@ -59,13 +59,13 @@ class ResultadoMatriculaJsonContratoTest {
 	void desserializaStatusFalha() {
 		ResultadoMatriculaDTO dto = desserializar(
 				"{\"ra\":\"25544682\",\"nome\":\"Carlos Kvasir Lima\",\"curso\":\"\",\"status\":\"FALHA\"}");
-		assertEquals("FALHA", dto.getStatus());
+		assertEquals(StatusMatricula.FALHA, dto.getStatus());
 		assertEquals("25544682", dto.getRa());
 	}
 
 	@Test
 	void idaEVoltaPreservaOsDados() {
-		ResultadoMatriculaDTO original = new ResultadoMatriculaDTO("25544682", "Carlos Kvasir Lima", "Engenharia de Software", "SUCESSO");
+		ResultadoMatriculaDTO original = new ResultadoMatriculaDTO("25544682", "Carlos Kvasir Lima", "Engenharia de Software", StatusMatricula.SUCESSO);
 		ResultadoMatriculaDTO volta = desserializar(serializar(original));
 		assertEquals(original.getRa(), volta.getRa());
 		assertEquals(original.getNome(), volta.getNome());

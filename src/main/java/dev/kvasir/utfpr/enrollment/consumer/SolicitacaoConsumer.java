@@ -2,6 +2,7 @@ package dev.kvasir.utfpr.enrollment.consumer;
 
 import dev.kvasir.utfpr.enrollment.dto.ResultadoMatriculaDTO;
 import dev.kvasir.utfpr.enrollment.dto.SolicitacaoMatriculaDTO;
+import dev.kvasir.utfpr.enrollment.dto.StatusMatricula;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
@@ -51,7 +52,7 @@ public class SolicitacaoConsumer {
                 && preenchido(solicitacao.getNome())
                 && preenchido(solicitacao.getCurso());
 
-        String status = camposValidos ? ResultadoMatriculaDTO.SUCESSO : ResultadoMatriculaDTO.FALHA;
+        StatusMatricula status = camposValidos ? StatusMatricula.SUCESSO : StatusMatricula.FALHA;
 
         // Copia os dados da solicitação e acrescenta o status do processamento
         ResultadoMatriculaDTO resultado = new ResultadoMatriculaDTO(
