@@ -1,0 +1,45 @@
+Trabalho Prático 3 — Spring Boot, REST e RabbitMQ (UTFPR)
+Entrega de 03/12/2026
+
+Alunos:
+  - Carlos Kvasir Lima (RA 2554682)
+  - David Marlon Pereira (RA 2523752)
+
+Descrição
+---------
+API de solicitações de matrícula com processamento assíncrono via RabbitMQ
+(instância CloudAMQP compartilhada, fornecida pelo professor).
+
+O endpoint POST /matriculas publica a solicitação na fila
+aluno.2554682.matriculas.solicitadas. Um consumidor (@RabbitListener) valida
+ra, nome e curso e publica o resultado (SUCESSO ou FALHA) na fila
+aluno.2554682.matriculas.resultado. Um segundo consumidor exibe esse
+resultado no console.
+
+Links
+-----
+Repositório (código-fonte, README e testes):
+  https://github.com/carloskvasir/hermes_utfpr
+
+Relatório com as evidências de execução (GitHub Pages):
+  https://carloskvasir.github.io/hermes_utfpr/relatorio/relatorio.html
+
+  O relatório é uma página única, com os prints embutidos, e traz:
+    1. Resumo e fluxo implementado (API -> exchange -> filas -> consumidores).
+    2. Tabela dos requisitos do enunciado, indicando em qual arquivo cada
+       um está implementado.
+    3. Como executar a aplicação (Java 21, variáveis de ambiente, curl).
+    4. Evidências de execução, com prints reais:
+         - Figura 1: duas chamadas POST /matriculas feitas com curl, uma
+           válida e outra com nome vazio. Ambas retornam HTTP 202, pois a
+           validação acontece depois, no consumidor.
+         - Figura 2: console da aplicação, mostrando a conexão com o
+           CloudAMQP e as duas mensagens impressas pelo consumidor de
+           resultado (uma com status SUCESSO e outra com status FALHA).
+    5. Testes automatizados: 18 testes (unitários e de integração com
+       RabbitMQ real), todos passando com ./mvnw test.
+    6. Observações de projeto: mensagem com falha é rejeitada sem voltar
+       para a fila, e a API responde HTTP 503 se o broker estiver fora
+       do ar.
+  Para gerar PDF: abrir a página no navegador e usar Imprimir -> Salvar
+  como PDF.
