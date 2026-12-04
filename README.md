@@ -28,7 +28,7 @@ preenchidos (não nulos nem em branco); caso contrário, **FALHA**.
 ## Requisitos
 
 - Java 21 (ou Docker/Podman com Compose)
-- Credenciais do CloudAMQP (URL `amqps://...` publicada no Moodle)
+- Credenciais do CloudAMQP (URL `amqp://...` publicada no Moodle)
 
 ## Configuração
 
@@ -37,8 +37,8 @@ podem vir de variáveis de ambiente:
 
 | Variável         | Obrigatória | Descrição                                          |
 |------------------|-------------|----------------------------------------------------|
-| `CLOUDAMQP_URL`  | sim         | URL AMQPS do CloudAMQP (contém a senha)            |
-| `ALUNO_RA`       | não         | RA usado nos nomes das filas e routing keys (padrão: `25544682`) |
+| `CLOUDAMQP_URL`  | sim         | URL AMQP do CloudAMQP (contém a senha)            |
+| `ALUNO_RA`       | não         | RA usado nos nomes das filas e routing keys (padrão: `2554682`) |
 
 Os nomes das filas e routing keys são montados a partir do RA
 (`app.rabbitmq.ra`). **A aplicação não cria exchange nem filas**: elas já
@@ -57,7 +57,7 @@ docker compose up --build
 
 ```bash
 mise use java@21.0.2        # ou qualquer JDK 21
-export CLOUDAMQP_URL='amqps://usuario:senha@host.rmq.cloudamqp.com/vhost'
+export CLOUDAMQP_URL='amqp://usuario:senha@host.lmq.cloudamqp.com:5672/vhost'
 ./mvnw spring-boot:run
 ```
 
@@ -67,19 +67,19 @@ Sucesso:
 
 ```bash
 curl -X POST localhost:8080/matriculas -H 'Content-Type: application/json' \
-  -d '{"ra":"25544682","nome":"Carlos Kvasir Lima","curso":"Engenharia de Software"}'
+  -d '{"ra":"2554682","nome":"Carlos Kvasir Lima","curso":"Engenharia de Software"}'
 ```
 
-Console: `Matrícula do aluno Carlos Kvasir Lima (RA: 25544682) processada com status SUCESSO.`
+Console: `Matrícula do aluno Carlos Kvasir Lima (RA: 2554682) processada com status SUCESSO.`
 
 Falha (campo em branco):
 
 ```bash
 curl -X POST localhost:8080/matriculas -H 'Content-Type: application/json' \
-  -d '{"ra":"25544682","nome":"Carlos Kvasir Lima","curso":""}'
+  -d '{"ra":"2554682","nome":"Carlos Kvasir Lima","curso":""}'
 ```
 
-Console: `Matrícula do aluno Carlos Kvasir Lima (RA: 25544682) processada com status FALHA.`
+Console: `Matrícula do aluno Carlos Kvasir Lima (RA: 2554682) processada com status FALHA.`
 
 O endpoint responde `202 Accepted` nos dois casos: a validação acontece depois,
 no consumidor.

@@ -11,5 +11,5 @@ services:
       # Obrigatória: o compose aborta com a mensagem abaixo se estiver vazia
       CLOUDAMQP_URL: ${CLOUDAMQP_URL:?Defina CLOUDAMQP_URL no arquivo .env}
       # Opcional: se vazia, vale o RA padrão do application.yml
-      ALUNO_RA: ${ALUNO_RA:-25544682}
+      ALUNO_RA: ${ALUNO_RA:-2554682}
     restart: unless-stopped
