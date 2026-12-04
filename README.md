@@ -2,6 +2,8 @@
 
 Trabalho Prático 3 — Spring Boot, REST e RabbitMQ (UTFPR).
 
+**Alunos:** Carlos Kvasir Lima (RA 2554682) e David Marlon Pereira (RA 2523752).
+
 API de solicitações de matrícula com **processamento assíncrono** via RabbitMQ
 (instância CloudAMQP compartilhada, fornecida pelo professor).
 
@@ -100,6 +102,12 @@ Testes automatizados:
   (aparecem como *skipped*) e o build continua verde.
 - Com **Podman**, aponte o Testcontainers para o socket:
   `export DOCKER_HOST=unix:///run/user/$(id -u)/podman/podman.sock TESTCONTAINERS_RYUK_DISABLED=true`
+
+## Relatório de entrega
+
+O relatório para o professor está em [`relatorio/relatorio.html`](relatorio/relatorio.html)
+(arquivo único, com os prints embutidos; abra no navegador e use *Imprimir → Salvar como PDF*).
+Os prints originais da execução estão em [`relatorio/print/`](relatorio/print).
 
 ## Estrutura
 
