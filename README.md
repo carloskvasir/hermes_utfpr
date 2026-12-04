@@ -105,7 +105,9 @@ Testes automatizados:
 
 ## Relatório de entrega
 
-O relatório para o professor está em [`relatorio/relatorio.html`](relatorio/relatorio.html)
+O relatório para o professor está publicado em
+<https://carloskvasir.github.io/hermes_utfpr/relatorio/relatorio.html>
+(fonte: [`relatorio/relatorio.html`](relatorio/relatorio.html))
 (arquivo único, com os prints embutidos; abra no navegador e use *Imprimir → Salvar como PDF*).
 Os prints originais da execução estão em [`relatorio/print/`](relatorio/print).
 
